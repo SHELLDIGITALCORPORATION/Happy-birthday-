@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle, #2c1654, #10081d);
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: cardEntrance 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+
+        /* Cake Styling & Animation */
+        .cake-box {
+            position: relative;
+            margin: 0 auto 20px auto;
+            width: 120px;
+            height: 100px;
+            animation: bounceCake 2s infinite ease-in-out;
+        }
+
+        .candle {
+            position: absolute;
+            top: 10px;
+            left: 54px;
+            width: 12px;
+            height: 30px;
+            background: #ffeb3b;
+            border-radius: 4px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 2px;
+            width: 8px;
+            height: 16px;
+            background: #ff5722;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ff9800, 0 0 30px #ff5722;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        .flame.extinguished {
+            display: none;
+        }
+
+        .frosting {
+            position: absolute;
+            top: 35px;
+            width: 120px;
+            height: 25px;
+            background: #ff6584;
+            border-radius: 10px 10px 5px 5px;
+        }
+
+        .sponge {
+            position: absolute;
+            top: 55px;
+            width: 120px;
+            height: 40px;
+            background: #8d5524;
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ffcc00;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            animation: fadeInText 1s ease-in-out 0.5s both;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: fadeInText 1s ease-in-out 0.7s both;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #d1d1d1;
+            animation: fadeInText 1s ease-in-out 0.9s both;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: fadeInText 1s ease-in-out 1.1s both;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.8);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Floating Balloons Animation */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 45px;
+            height: 55px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: flyUp 7s infinite linear;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            width: 2px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Keyframe Animations */
+        @keyframes cardEntrance {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounceCake {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 8px #ffeb3b); }
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(-115vh) rotate(15deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Balloons -->
+    <div class="balloon" style="left: 10%; background: #ff416c; animation-delay: 0s;"></div>
+    <div class="balloon" style="left: 25%; background: #ffcc00; animation-delay: 2.5s;"></div>
+    <div class="balloon" style="left: 50%; background: #00f2fe; animation-delay: 1s;"></div>
+    <div class="balloon" style="left: 75%; background: #43e97b; animation-delay: 3.5s;"></div>
+    <div class="balloon" style="left: 90%; background: #9b59b6; animation-delay: 1.8s;"></div>
+
+    <div class="container">
+        <div class="card">
+            <!-- Animated Birthday Cake -->
+            <div class="cake-box">
+                <div class="candle">
+                    <div class="flame" id="candleFlame"></div>
+                </div>
+                <div class="frosting"></div>
+                <div class="sponge"></div>
+            </div>
+
+            <h1>Happy Birthday!</h1>
+            <h2 id="nameDisplay">Dear Friend</h2>
+            <p id="wishMessage">May your day be filled with lots of love, laughter, and wonderful surprises. Let's make this day unforgettable!</p>
+            <button class="btn" onclick="startFullCelebration()">Blow Candle & Celebrate! 🎂</button>
+        </div>
+    </div>
+
+    <script>
+        // Name customize karne ke liye yahan naam badlein
+        const friendName = "Rahul"; 
+        document.getElementById("nameDisplay").innerText = friendName;
+
+        function startFullCelebration() {
+            // 1. Candle bujhane ka animation
+            document.getElementById("candleFlame").classList.add("extinguished");
+
+            // 2. Message change animation
+            document.getElementById("wishMessage").innerText = "Yay! Candle blew out! Wishing you infinite success, health, and happiness ahead! 🌟🎁";
+
+            // 3. Heavy Confetti & Fireworks Blast
+            var duration = 4 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 35, spread: 360, ticks: 80, zIndex: 1000 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 60 * (timeLeft / duration);
+                
+                // Multi-directional confetti burst
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#ff416c', '#ffcc00', '#00f2fe', '#43e97b', '#9b59b6']
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
+
